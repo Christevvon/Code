@@ -4,6 +4,7 @@ import torch.utils.data
 import torch.backends.cudnn as cudnn
 from torch.utils.tensorboard import SummaryWriter
 
+import subprocess
 import os
 import json
 import valid
@@ -112,6 +113,17 @@ def main():
     with open(config_path, 'w') as f:
         json.dump(vars(args), f, indent=4)
     logger.info(f"Configuration saved to {config_path}")
+
+    try:
+        commit_hash = subprocess.check_output(['git', 'rev-parse', 'HEAD']).strip().decode('utf-8')
+        git_info = {'commit_hash': commit_hash}
+        git_info_path = os.path.join(args.save_dir, 'git_info.json')
+        with open(git_info_path, 'w') as f:
+            json.dump(git_info, f, indent=4)
+        logger.info(f"Git commit hash {commit_hash} saved to {git_info_path}")
+    except Exception as e:
+        logger.warning(f"Could not save git info: {e}")
+
 
     writer = SummaryWriter(args.save_dir)
 
