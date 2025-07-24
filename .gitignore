@@ -1,0 +1,19 @@
+# 忽略所有 output 文件夹中的实验结果
+output/
+
+# 忽略所有 data 文件夹中的数据集
+data/iam
+data/LAM
+data/read2016
+data/tkhmth2000
+
+# 忽略Python的缓存文件
+__pycache__/
+*.pyc
+
+# 忽略Conda环境文件（通常不建议提交）
+environment.yaml
+
+# 忽略常见的操作系统自动生成的文件
+.DS_Store
+Thumbs.db
